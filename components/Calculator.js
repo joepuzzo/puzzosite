@@ -326,7 +326,7 @@ const Calculator = () => {
       </div>
 
       <div style={{ display: 'flex' }}>
-        <a href="https://robot-viewer-qfmqx.ondigitalocean.app/">
+        <a href="https://robot-viewer.com/">
           <img src="https://badgen.net/badge/RobotViewer/FullSite/purple" />
         </a>
         <a href="https://www.npmjs.com/package/kinematics-js">
@@ -347,7 +347,7 @@ const Calculator = () => {
       </StatusMessage>
 
       <embed
-        src="https://robot-viewer-qfmqx.ondigitalocean.app/"
+        src="https://robot-viewer.com/"
         style={{
           width: '100%',
           height: '1000px',
