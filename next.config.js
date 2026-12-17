@@ -9,4 +9,13 @@ module.exports = {
   images: {
     domains: ['https://google.com/favicon.ico'],
   },
+  async redirects() {
+    return [
+      {
+        source: "/tesla",
+        destination: "/",
+        permanent: false,
+      },
+    ];
+  },
 };

@@ -1,41 +1,35 @@
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 1.5rem 1.35rem 0.6rem;
+  box-shadow: var(--shadow);
+}
+
 .calculatorForm {
-  width: 70%;
-  margin: 2rem;
+  width: 100%;
+  margin: 0;
 }
 
-@media only screen and (max-width: 768px) {
-  .calculator {
-    width: 95%;
-    max-width: 600px;
-  }
-  .calculatorForm {
-    width: 90%;
-    margin: 2rem;
-  }
-  /* 0x979b6378622E92998E167Ba199C23E9a8B599979 */
+.coinRow {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.45rem;
 }
 
-@media only screen and (min-width: 768px) {
-  .calculator {
-    width: 30%;
-    min-width: 750px;
-  }
-}
-
-.calculatorDisabled {
-  opacity: 0.5;
-}
-
-.coinSelectorLabel {
-  display: inline-block;
-  margin-bottom: 0px;
+.coinRow label {
+  margin: 0;
 }
 
 .coinSelectorImg {
-  display: inline-block;
-  margin-left: 1rem;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
 }
 
-.skills {
-  color: rebeccapurple;
+.formNote {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.92rem;
 }
