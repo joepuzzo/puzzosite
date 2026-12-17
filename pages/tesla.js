@@ -4,7 +4,7 @@ import styles from "../styles/Home.module.css";
 import BubbleBackground from "../components/BubbleBackground";
 import Tesla from "../components/Tesla";
 import { useContext } from "react";
-import { AppContext } from "./_app";
+import { AppContext } from "../context/ThemeContext";
 
 export default function Page() {
   const { toggleTheme, theme } = useContext(AppContext);
