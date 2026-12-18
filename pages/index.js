@@ -3,6 +3,7 @@ import Head from "next/head";
 import Prism from "prismjs";
 import "prismjs/components/prism-jsx";
 import Layout from "../components/Layout";
+import BookSite from "../components/BookSite";
 import Calculator from "../components/Calculator";
 import { CarColor } from "../components/CarColor";
 import styles from "../styles/Home.module.css";
@@ -127,7 +128,22 @@ const projects = [
   },
 ];
 
-export default function Home() {
+export default function Home({ mode = "BOOK" }) {
+  if (mode === "BOOK") {
+    return (
+      <>
+        <Head>
+          <title>Joe Puzzo</title>
+          <meta
+            name="description"
+            content="Joe Puzzo is a staff software engineer at Tesla. He builds pricing systems, the Informed form library, and Servo Bucket, a patented portable ice dispenser."
+          />
+        </Head>
+        <BookSite />
+      </>
+    );
+  }
+
   return (
     <Layout>
       <Head>
@@ -370,4 +386,12 @@ export default function Home() {
       </div>
     </Layout>
   );
+}
+
+export async function getServerSideProps() {
+  return {
+    props: {
+      mode: process.env.MODE === "NORMAL" ? "NORMAL" : "BOOK",
+    },
+  };
 }

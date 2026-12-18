@@ -13,8 +13,8 @@ export default function NotFound() {
         <section className={styles.missing}>
           <p className={styles.kicker}>404</p>
           <h1>That page is not here.</h1>
-          <Link href="/">
-            <a className={styles.primary}>Back home</a>
+          <Link href="/" className={styles.primary}>
+            Back home
           </Link>
         </section>
       </div>

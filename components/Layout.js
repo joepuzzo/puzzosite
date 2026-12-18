@@ -14,8 +14,8 @@ export default function Layout({ children }) {
       </a>
       <header className={styles.nav}>
         <div className={`${styles.shell} ${styles.navInner}`}>
-          <Link href="/">
-            <a className={styles.brand}>Joe Puzzo</a>
+          <Link href="/" className={styles.brand}>
+            Joe Puzzo
           </Link>
           <nav className={styles.navLinks} aria-label="Primary">
             <a href="/#work">Work</a>

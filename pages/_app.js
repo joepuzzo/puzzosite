@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import Head from "next/head";
-import { Analytics } from "@vercel/analytics/dist/react";
+import { Analytics } from "@vercel/analytics/react";
 import { AppContext } from "../context/ThemeContext";
 import "../styles/globals.css";
 import "../styles/illustrations.css";
