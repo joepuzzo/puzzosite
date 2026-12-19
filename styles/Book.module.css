@@ -53,6 +53,7 @@
 }
 
 .stage {
+  position: relative;
   flex: 1;
   min-height: 0;
   width: 100%;
@@ -60,6 +61,103 @@
   align-items: center;
   justify-content: center;
   padding: 0 1.25rem 1.1rem;
+}
+
+.trail {
+  position: absolute;
+  z-index: 2;
+  width: 11.25rem;
+  visibility: hidden;
+  overflow: auto;
+}
+
+.trail ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.trail li {
+  position: relative;
+  animation: crumbIn 2.4s ease both;
+}
+
+.trail li:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  bottom: 50%;
+  width: 1px;
+  height: 100%;
+  background: rgba(154, 84, 16, 0.45);
+}
+
+.trail li.crumbOut {
+  animation: crumbOut 1.8s ease both;
+  pointer-events: none;
+}
+
+.trail button {
+  display: grid;
+  grid-template-columns: 0.55rem 1.7rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.92rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.crumbDot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #9a5410;
+}
+
+.trail button span:nth-child(2) {
+  color: #9a5410;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes crumbIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes crumbOut {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trail li,
+  .trail li.crumbOut {
+    animation: none;
+  }
+}
+
+.trail button:focus-visible {
+  outline: 2px solid #9a5410;
+  outline-offset: 2px;
 }
 
 .flip {
@@ -98,7 +196,62 @@
 }
 
 .coverPage {
+  position: relative;
   text-align: center;
+}
+
+.openHint {
+  position: absolute;
+  right: 1.15rem;
+  bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #9a5410;
+  font: inherit;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+}
+
+.openHint svg {
+  width: 1.55rem;
+  height: 2.6rem;
+  fill: currentColor;
+  stroke: none;
+  animation: hintNudge 1.5s ease-in-out infinite;
+}
+
+.openHintSwipe {
+  display: none;
+}
+
+.openHint:focus-visible {
+  outline: 2px solid #9a5410;
+  outline-offset: 3px;
+}
+
+:global(.theme-dark) .openHint {
+  color: #e4a15a;
+}
+
+@keyframes hintNudge {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(4px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .openHint svg {
+    animation: none;
+  }
 }
 
 .coverPage .facts {
@@ -372,6 +525,18 @@
 }
 
 @media (max-width: 767px) {
+  .openHintClick {
+    display: none;
+  }
+
+  .openHintSwipe {
+    display: inline;
+  }
+
+  .trail {
+    display: none;
+  }
+
   .stage {
     align-items: stretch;
     padding: 0 0.75rem 0.65rem;
@@ -411,8 +576,17 @@
 }
 
 :global(.theme-dark) .kicker,
-:global(.theme-dark) .contents button span:first-child {
+:global(.theme-dark) .contents button span:first-child,
+:global(.theme-dark) .trail button span:nth-child(2) {
   color: #e4a15a;
+}
+
+:global(.theme-dark) .crumbDot {
+  background: #e4a15a;
+}
+
+:global(.theme-dark) .trail li:not(:first-child)::before {
+  background: rgba(228, 161, 90, 0.5);
 }
 
 :global(.theme-dark) .links a {
