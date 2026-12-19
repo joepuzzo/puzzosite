@@ -18,7 +18,7 @@ export default function Page() {
         <link rel="icon" href="/favicon.ico" />
         <meta
           property="og:image"
-          content="https://www.joepuzzo.com/imagelink.png"
+          content="https://www.joepuzzo.com/me.png"
         />
       </Head>
 

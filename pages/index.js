@@ -128,17 +128,38 @@ const projects = [
   },
 ];
 
+const portrait = "https://www.joepuzzo.com/me.png";
+const portraitAlt =
+  "Joe Puzzo smiling in a workshop, holding the end of a robotic arm";
+
+function SiteHead() {
+  return (
+    <Head>
+      <title>Joe Puzzo</title>
+      <meta
+        name="description"
+        content="Joe Puzzo is a staff software engineer at Tesla. He builds pricing systems, the Informed form library, and Servo Bucket, a patented portable ice dispenser."
+      />
+      <meta property="og:title" content="Joe Puzzo" />
+      <meta
+        property="og:description"
+        content="Staff software engineer, form libraries, robotics, and Servo Bucket."
+      />
+      <meta property="og:image" content={portrait} />
+      <meta property="og:image:width" content="1496" />
+      <meta property="og:image:height" content="1412" />
+      <meta property="og:image:alt" content={portraitAlt} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:image" content={portrait} />
+    </Head>
+  );
+}
+
 export default function Home({ mode = "BOOK" }) {
   if (mode === "BOOK") {
     return (
       <>
-        <Head>
-          <title>Joe Puzzo</title>
-          <meta
-            name="description"
-            content="Joe Puzzo is a staff software engineer at Tesla. He builds pricing systems, the Informed form library, and Servo Bucket, a patented portable ice dispenser."
-          />
-        </Head>
+        <SiteHead />
         <BookSite />
       </>
     );
@@ -146,22 +167,7 @@ export default function Home({ mode = "BOOK" }) {
 
   return (
     <Layout>
-      <Head>
-        <title>Joe Puzzo</title>
-        <meta
-          name="description"
-          content="Joe Puzzo is a staff software engineer at Tesla. He builds pricing systems, the Informed form library, and Servo Bucket, a patented portable ice dispenser."
-        />
-        <meta property="og:title" content="Joe Puzzo" />
-        <meta
-          property="og:description"
-          content="Staff software engineer, form libraries, robotics, and Servo Bucket."
-        />
-        <meta
-          property="og:image"
-          content="https://www.joepuzzo.com/imagelink.png"
-        />
-      </Head>
+      <SiteHead />
 
       <div className={styles.shell}>
         <section className={styles.hero}>
